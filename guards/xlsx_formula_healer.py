@@ -1,8 +1,11 @@
+import logging
 import os
 import shutil
 import re
 from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter, column_index_from_string
+
+logger = logging.getLogger(__name__)
 
 def heal_xlsx(filepath: str):
     """
@@ -51,7 +54,8 @@ def heal_xlsx(filepath: str):
                             else:
                                 cell.value = int(val_stripped)
                         except ValueError:
-                            pass
+                            # Non-numeric string values (including formulas) must fall through to Rule 4.
+                            logger.debug("Preserving non-numeric string value in %s", cell.coordinate)
 
                 # Rule 4: Formula fixes (SUM)
                 if isinstance(cell.value, str) and str(cell.value).startswith('='):

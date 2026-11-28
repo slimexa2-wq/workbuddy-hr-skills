@@ -1,8 +1,7 @@
 __pycache__/
 *.pyc
+.venv/
 venv/
-venv
-venv/
-*.json\n*.xlsx
+.pytest_cache/
 *.json
 *.xlsx

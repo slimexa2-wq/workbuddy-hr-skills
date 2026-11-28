@@ -1,0 +1,16 @@
+[project]
+name = "workbuddy-hr-skills"
+version = "1.0.0"
+description = "祥能人力自动化技能套件、防卡死守卫与报表核算工具"
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.1.0",
+    "xlrd>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "psutil>=6.0.0",
+    "pillow>=10.0.0",
+]

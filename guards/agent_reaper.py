@@ -86,8 +86,8 @@ def log(msg):
     try:
         if os.path.exists(LOG_PATH) and os.path.getsize(LOG_PATH) > 1024 * 1024:
             os.replace(LOG_PATH, LOG_PATH + ".1")
-    except OSError:
-        pass
+    except OSError as exc:
+        sys.stderr.write(f"log rotation skipped: {exc}\n")
     line = "%s  %s" % (time.strftime("%Y-%m-%d %H:%M:%S"), msg)
     with open(LOG_PATH, "a") as f:
         f.write(line + "\n")
@@ -284,8 +284,8 @@ def kill_tree(procs, item):
     for pid in pids:
         try:
             os.kill(pid, signal.SIGTERM)
-        except (ProcessLookupError, PermissionError):
-            pass
+        except (ProcessLookupError, PermissionError) as exc:
+            log(f"SIGTERM skipped for pid={pid}: {exc}")
     time.sleep(3)
     survivors = []
     for pid in pids:
@@ -293,8 +293,8 @@ def kill_tree(procs, item):
             os.kill(pid, 0)
             os.kill(pid, signal.SIGKILL)
             survivors.append(pid)
-        except (ProcessLookupError, PermissionError):
-            pass
+        except (ProcessLookupError, PermissionError) as exc:
+            log(f"SIGKILL check skipped for pid={pid}: {exc}")
     return survivors
 
 
@@ -378,8 +378,8 @@ def clean_bloated_helpers(procs, dry=False):
             if not dry:
                 try:
                     os.kill(p["pid"], signal.SIGKILL)
-                except OSError:
-                    pass
+                except OSError as exc:
+                    log(f"SIGKILL skipped for bloated helper pid={p['pid']}: {exc}")
     return cleaned
 
 
